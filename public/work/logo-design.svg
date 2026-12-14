@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Sample project artwork">
+<defs>
+<radialGradient id="glowG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#C89B3C" stop-opacity=".38"/><stop offset="1" stop-color="#C89B3C" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowC" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#00D9FF" stop-opacity=".25"/><stop offset="1" stop-color="#00D9FF" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+</defs>
+<rect width="1200" height="900" fill="#0A0B0E"/>
+<rect width="1200" height="900" fill="url(#grid)"/>
+
+<circle cx="600" cy="450" r="300" fill="url(#glowG)"/>
+<g stroke="#00D9FF" stroke-opacity=".38" fill="none" stroke-width="1.5">
+  <circle cx="600" cy="450" r="300"/>
+  <circle cx="600" cy="450" r="200"/>
+  <rect x="300" y="150" width="600" height="600"/>
+  <path d="M300 150L900 750M900 150L300 750M600 90V810M190 450H1010"/>
+</g>
+<path d="M440 640V430a160 160 0 0 1 320 0V640H690V430a90 90 0 0 0-180 0V640Z" fill="#C89B3C"/>
+<rect x="440" y="650" width="320" height="22" fill="#FFFFFF"/>
+<circle cx="600" cy="430" r="14" fill="#00D9FF"/>
+<g fill="#FFFFFF" fill-opacity=".85">
+  <rect x="140" y="780" width="120" height="8"/>
+  <rect x="140" y="800" width="70" height="6" fill-opacity=".4"/>
+</g>
+
+</svg>
