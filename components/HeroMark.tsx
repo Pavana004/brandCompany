@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 
 const LAYERS = [0, 1, 2, 3, 4, 5];
 
@@ -10,8 +16,14 @@ export default function HeroMark() {
   const reduce = useReducedMotion();
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const rotateX = useSpring(useTransform(my, [-1, 1], [14, -14]), { stiffness: 80, damping: 16 });
-  const rotateY = useSpring(useTransform(mx, [-1, 1], [-18, 18]), { stiffness: 80, damping: 16 });
+  const rotateX = useSpring(useTransform(my, [-1, 1], [14, -14]), {
+    stiffness: 80,
+    damping: 16,
+  });
+  const rotateY = useSpring(useTransform(mx, [-1, 1], [-18, 18]), {
+    stiffness: 80,
+    damping: 16,
+  });
 
   useEffect(() => {
     if (reduce) return;
@@ -37,10 +49,30 @@ export default function HeroMark() {
           className="relative aspect-square w-full"
           style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         >
-          <div className="absolute inset-0" style={{ transform: "translateZ(-150px)" }}>
-            <svg viewBox="0 0 400 400" className="h-full w-full animate-spin-slow" fill="none">
-              <circle cx="200" cy="200" r="190" stroke="#C89B3C" strokeOpacity="0.3" strokeDasharray="2 10" />
-              <circle cx="200" cy="200" r="150" stroke="#00D9FF" strokeOpacity="0.18" />
+          <div
+            className="absolute inset-0"
+            style={{ transform: "translateZ(-150px)" }}
+          >
+            <svg
+              viewBox="0 0 400 400"
+              className="h-full w-full animate-spin-slow"
+              fill="none"
+            >
+              <circle
+                cx="200"
+                cy="200"
+                r="190"
+                stroke="#C89B3C"
+                strokeOpacity="0.3"
+                strokeDasharray="2 10"
+              />
+              <circle
+                cx="200"
+                cy="200"
+                r="150"
+                stroke="#00D9FF"
+                strokeOpacity="0.18"
+              />
             </svg>
           </div>
 
@@ -54,20 +86,28 @@ export default function HeroMark() {
                 key={i}
                 viewBox="0 0 400 400"
                 className="absolute inset-0 h-full w-full"
-                style={{ transform: `translateZ(${-i * 18}px) translateX(${back ? 10 : 0}px)` }}
+                style={{
+                  transform: `translateZ(${-i * 18}px) translateX(${back ? 10 : 0}px)`,
+                }}
                 fill="none"
               >
                 {["M70 70L330 330", "M330 70L70 330"].map((d) => (
                   <motion.path
                     key={d}
                     d={d}
+                    pathLength={1}
+                    strokeDasharray="1"
                     stroke={stroke}
                     strokeOpacity={opacity}
                     strokeWidth={front ? 2 : 7}
                     strokeLinecap="square"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 1.6, delay: 0.5 + i * 0.06, ease: [0.65, 0, 0.35, 1] }}
+                    initial={{ strokeDashoffset: 1 }}
+                    animate={{ strokeDashoffset: 0 }}
+                    transition={{
+                      duration: 1.6,
+                      delay: 0.5 + i * 0.06,
+                      ease: [0.65, 0, 0.35, 1],
+                    }}
                   />
                 ))}
               </svg>
