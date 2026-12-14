@@ -1,10 +1,7 @@
 import {
-  externalHref,
   isPlaceholder,
-  mailHref,
   site,
   telHref,
-  whatsappHref,
 } from "@/lib/site";
 
 type Row = {
